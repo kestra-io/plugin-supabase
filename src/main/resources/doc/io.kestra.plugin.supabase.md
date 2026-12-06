@@ -17,3 +17,13 @@ Set `url` (required, your Supabase project URL) and `apiKey` (required, your ser
 `Delete` removes rows from a table — set `table` (required) and `filter` (required, PostgREST filter expression). Optionally set `select`. The output includes `deletedRows` and `deletedCount`.
 
 `Query` calls a Supabase stored procedure via RPC — set `functionName` (required). Optionally pass `parameters` (a map rendered as the JSON request body). The output includes `rows`, `size`, and `rawResponse`.
+
+## Storage Tasks
+
+`StorageUpload` streams a file from Kestra internal storage into a Supabase Storage bucket - set `bucket`, `destination`, and `from` (required). Optionally set `contentType` and `upsert`. The output includes `bucket`, `path`, and `size`.
+
+`StorageDownload` streams an object from a Supabase Storage bucket into Kestra internal storage - set `bucket` and `path` (required). The output includes `uri`, `size`, and `contentType`.
+
+`StorageCreateSignedUrl` generates a temporary signed download URL - set `bucket`, `path`, and `expiresIn` (required, minimum 1 second). The output includes `signedUrl` prefixed with the project URL and `/storage/v1`.
+
+`StorageListBuckets` lists all accessible storage buckets. The output includes `buckets` and `size`.
