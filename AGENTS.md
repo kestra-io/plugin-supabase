@@ -32,6 +32,10 @@ Infrastructure dependencies (Docker Compose services):
 - `io.kestra.plugin.supabase.Query`
 - `io.kestra.plugin.supabase.Select`
 - `io.kestra.plugin.supabase.Update`
+- `io.kestra.plugin.supabase.StorageCreateSignedUrl`
+- `io.kestra.plugin.supabase.StorageDownload`
+- `io.kestra.plugin.supabase.StorageListBuckets`
+- `io.kestra.plugin.supabase.StorageUpload`
 
 ### Project Structure
 
