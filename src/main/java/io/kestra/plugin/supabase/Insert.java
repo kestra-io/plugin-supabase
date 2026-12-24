@@ -27,8 +27,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import static io.kestra.core.utils.Rethrow.throwFunction;
-
 @SuperBuilder
 @ToString
 @EqualsAndHashCode
@@ -150,9 +148,9 @@ public class Insert extends AbstractSupabase implements RunnableTask<Insert.Outp
         try (var client = this.client(runContext)) {
             var rTable = runContext.render(this.table).as(String.class).orElseThrow(() -> new IllegalArgumentException("Missing required property 'table'"));
 
+            // Data already renders inline values, records read from a file are kept as is
             var rows = Data.from(getFrom())
                 .read(runContext)
-                .map(throwFunction(obj -> runContext.render((Map<String, Object>) obj)))
                 .collectList()
                 .block();
 
